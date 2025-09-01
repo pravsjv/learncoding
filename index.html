@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Code Master</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation Header -->
+        <header class="nav-header">
+            <div class="nav-left">
+                <h1 class="logo" onclick="navigateTo('/')">
+                    <span class="logo-icon">💻</span>
+                    Java Code Master
+                </h1>
+            </div>
+            <div class="nav-center">
+                <nav class="nav-menu" id="navMenu">
+                    <a href="#/" class="nav-link active" onclick="navigateTo('/')">Home</a>
+                    <a href="#/data-structures" class="nav-link" onclick="navigateTo('/data-structures')">Data Structures</a>
+                    <a href="#/algorithms" class="nav-link" onclick="navigateTo('/algorithms')">Algorithms</a>
+                    <a href="#/study-topics" class="nav-link" onclick="navigateTo('/study-topics')">Study Topics</a>
+                    <a href="#/editor" class="nav-link" onclick="navigateTo('/editor')">Editor</a>
+                </nav>
+            </div>
+            <div class="nav-right">
+                <button id="themeToggle" class="theme-toggle">☀️</button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="mainContent" class="main-content">
+            <!-- Content will be dynamically loaded here -->
+        </main>
+    </div>
+
+    <!-- Include Router -->
+    <script src="src/components/router.js"></script>
+    
+    <!-- Include Pages -->
+    <script src="src/pages/home.js"></script>
+    <script src="src/pages/learning-path.js"></script>
+    <script src="src/pages/problem.js"></script>
+    <script src="src/pages/editor.js"></script>
+    
+    <!-- Include Data -->
+    <script src="src/data/problems.js"></script>
+    
+    <!-- Main App Script -->
+    <script src="app.js"></script>
+</body>
+</html>

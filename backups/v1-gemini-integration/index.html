@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Java Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>Java Editor</h1>
+                <div class="file-operations">
+                    <button id="newBtn" class="btn">New</button>
+                    <button id="openBtn" class="btn">Open</button>
+                    <button id="saveBtn" class="btn">Save</button>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="themeToggle" class="theme-toggle">☀️</button>
+            </div>
+        </header>
+
+        <!-- Main Editor Area -->
+        <div class="editor-container">
+            <!-- Left Pane (Tabbed) -->
+            <div class="editor-pane left-pane">
+                <div class="pane-header">
+                    <div class="tab-container">
+                        <button class="tab-btn active" data-tab="notes">Notes/Planning</button>
+                        <button class="tab-btn" data-tab="ai-suggestions">AI Suggestions</button>
+                        <button class="tab-btn" data-tab="review">Review</button>
+                    </div>
+                    <div class="pane-controls">
+                        <button id="leftWrapToggle" class="btn-small">Wrap: OFF</button>
+                        <div class="timer">
+                            <span id="leftTimer">00:00</span>
+                            <button id="leftStart" class="timer-btn">▶</button>
+                            <button id="leftPause" class="timer-btn">⏸</button>
+                            <button id="leftStop" class="timer-btn">⏹</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content">
+                    <textarea id="notesEditor" class="editor tab-pane active" data-tab="notes" placeholder="Write your notes, plan your solution..."></textarea>
+                    <div id="aiSuggestionsPane" class="tab-pane" data-tab="ai-suggestions">
+                        <div class="ai-controls">
+                            <button id="getSuggestionsBtn" class="btn ai-btn">🤖 Get AI Suggestions</button>
+                            <button id="explainCodeBtn" class="btn ai-btn">💡 Explain Code</button>
+                            <button id="clearSuggestionsBtn" class="btn">Clear</button>
+                        </div>
+                        <div id="aiSuggestionsContent" class="ai-content">
+                            <div class="ai-status" id="aiSuggestionsStatus">Click "Get AI Suggestions" to analyze your Java code</div>
+                        </div>
+                    </div>
+                    <div id="reviewPane" class="tab-pane" data-tab="review">
+                        <div class="ai-controls">
+                            <button id="reviewCodeBtn" class="btn ai-btn">🔍 Review Code</button>
+                            <button id="generateTestsBtn" class="btn ai-btn">🧪 Generate Tests</button>
+                            <button id="clearReviewBtn" class="btn">Clear</button>
+                        </div>
+                        <div id="reviewContent" class="ai-content">
+                            <div class="ai-status" id="reviewStatus">Click "Review Code" to get AI feedback on your Java code</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Pane (Java Code) -->
+            <div class="editor-pane right-pane">
+                <div class="pane-header">
+                    <h3>Java Code</h3>
+                    <div class="pane-controls">
+                        <button id="rightWrapToggle" class="btn-small">Wrap: OFF</button>
+                        <div class="timer">
+                            <span id="rightTimer">00:00</span>
+                            <button id="rightStart" class="timer-btn">▶</button>
+                            <button id="rightPause" class="timer-btn">⏸</button>
+                            <button id="rightStop" class="timer-btn">⏹</button>
+                        </div>
+                    </div>
+                </div>
+                <textarea id="rightEditor" class="editor code" placeholder="Write your Java code here...">public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}</textarea>
+            </div>
+        </div>
+
+        <!-- Bottom Panel (Compilation, Input, Output) -->
+        <div class="bottom-panel">
+            <!-- Compilation Controls -->
+            <div class="control-panel">
+                <button id="compileBtn" class="btn compile-btn">Compile</button>
+                <button id="runBtn" class="btn run-btn">Run</button>
+                <button id="clearBtn" class="btn clear-btn">Clear Output</button>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <label for="inputField">Program Input:</label>
+                <input type="text" id="inputField" placeholder="Enter input for your program..." />
+                <button id="inputBtn" class="btn-small">Send Input</button>
+            </div>
+
+            <!-- Output Area -->
+            <div class="output-section">
+                <label for="output">Output:</label>
+                <textarea id="output" class="output" readonly placeholder="Output will appear here..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
