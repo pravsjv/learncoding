@@ -24,41 +24,29 @@ function renderHomePage() {
         <div class="learning-paths-grid">
           <!-- Data Structures Card -->
           <div class="learning-path-card" onclick="navigateTo('/data-structures')">
-            <div class="card-icon">💾</div>
+            <div class="card-icon">💻</div>
             <h3 class="card-title">Data Structures</h3>
             <p class="card-description">
               Fundamental building blocks for organizing data efficiently.
             </p>
-            <div class="card-stats">
-              <span class="stat-item">${problems.dataStructures.problems.length} Problems</span>
-              <span class="stat-item">Easy to Hard</span>
-            </div>
           </div>
 
           <!-- Algorithms Card -->
           <div class="learning-path-card" onclick="navigateTo('/algorithms')">
-            <div class="card-icon">⚡</div>
+            <div class="card-icon">▲</div>
             <h3 class="card-title">Algorithms</h3>
             <p class="card-description">
               Learn systematic approaches to solve complex computational problems.
             </p>
-            <div class="card-stats">
-              <span class="stat-item">${problems.algorithms.problems.length} Problems</span>
-              <span class="stat-item">Easy to Hard</span>
-            </div>
           </div>
 
           <!-- Study Topics Card -->
           <div class="learning-path-card" onclick="navigateTo('/study-topics')">
-            <div class="card-icon">🎯</div>
+            <div class="card-icon">🟣</div>
             <h3 class="card-title">Study Topics</h3>
             <p class="card-description">
               Explore additional concepts like OOP, databases, and operating systems.
             </p>
-            <div class="card-stats">
-              <span class="stat-item">${problems.studyTopics.problems.length} Problems</span>
-              <span class="stat-item">Medium to Hard</span>
-            </div>
           </div>
         </div>
       </section>
@@ -122,14 +110,6 @@ function renderHomePage() {
   `;
   
   updateActiveNavLink('/');
-}
-
-// Smooth scroll to learning paths section
-function scrollToLearningPaths() {
-  const element = document.getElementById('learningPaths');
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth' });
-  }
 }
 
 // Update active navigation link
